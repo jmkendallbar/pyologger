@@ -31,17 +31,31 @@ Usage:
         --dataset-id oror-adult-orca_hr-sr-vid_sw_JKB-PP \
         --out /tmp/trimmed_metadata_snapshot.pkl
 
+    # Public copy: also keep only the tables/columns the pipeline reads
+    # (pyologger.load_data.metadata.PIPELINE_FIELDS), plus a readable JSON of it
+    python scripts/trim_metadata_snapshot.py \
+        --source /path/to/real/00_Metadata/metadata_snapshot.pkl \
+        --dataset-id pale-adult-lion_vid-accel_africa_TW \
+        --pipeline-fields-only --readable-json /tmp/metadata_snapshot_readable.json \
+        --out /tmp/trimmed_metadata_snapshot.pkl
+
 Review the printed row counts and the output file's contents before
 publishing or handing off the result — especially any table with more rows
 than expected.
 """
 
 import argparse
+import json
+import math
 import pickle
+import sys
 from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # this checkout's pyologger
+from pyologger.load_data.metadata import Metadata, keep_pipeline_fields  # noqa: E402
 
 DROP_TABLES = {"collaborator_DB"}
 
@@ -128,6 +142,23 @@ def filter_table(
     return df.iloc[0:0].copy()
 
 
+def readable(snapshot_meta: dict, tables: dict[str, pd.DataFrame]) -> dict:
+    """Snapshot tables as JSON-ready records (NaN -> null)."""
+    def clean(v):
+        if isinstance(v, float) and math.isnan(v):
+            return None
+        return v.item() if hasattr(v, "item") else v
+
+    return {
+        "snapshot_meta": snapshot_meta,
+        "tables": {
+            name: {"n_rows": len(df), "columns": list(df.columns),
+                   "rows": [{k: clean(v) for k, v in r.items()} for r in df.to_dict("records")]}
+            for name, df in tables.items()
+        },
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, help="Path to the real metadata_snapshot.pkl")
@@ -146,6 +177,13 @@ def main() -> None:
         help="Dataset ID (folder name) to keep all deployments of, e.g. mian-juv-nese_sleep_lml-ano_JKB (repeatable)",
     )
     parser.add_argument("--out", required=True, help="Where to write the trimmed snapshot")
+    parser.add_argument(
+        "--pipeline-fields-only",
+        action="store_true",
+        help="Keep only the tables/columns the pipeline reads (PIPELINE_FIELDS); drop all other "
+        "tables, columns (notes, icons, URLs, page IDs) and Notion bookkeeping",
+    )
+    parser.add_argument("--readable-json", help="Also write the trimmed tables as readable JSON here")
     args = parser.parse_args()
 
     if not args.deployment_ids and not args.dataset_ids:
@@ -205,23 +243,34 @@ def main() -> None:
         flag = " (DROPPED for privacy)" if name in DROP_TABLES else ""
         print(f"  {name}: {len(df)} -> {len(new_df)} rows{flag}")
 
-    metadata.metadata = trimmed
-    metadata.notion = None
-    metadata.data_source_cache = {}
-    metadata.page_id_lookup = {}
-
-    snapshot_meta = {
-        "notion_version": getattr(metadata, "notion_version", None),
-        "created_at": datetime.now().isoformat(),
-        "class": "Metadata",
-        "trimmed_for_deployments": deployment_ids,
-    }
+    if args.pipeline_fields_only:
+        metadata = Metadata.__new__(Metadata)  # tables only: no Notion IDs, column types or relations
+        metadata.metadata = {name: df.reset_index(drop=True) for name, df in keep_pipeline_fields(trimmed).items()}
+        snapshot_meta = {"class": "Metadata"}
+        print("\nPipeline fields only:")
+        for name, df in metadata.metadata.items():
+            print(f"  {name}: {', '.join(df.columns)}")
+    else:
+        metadata.metadata = trimmed
+        metadata.notion = None
+        metadata.data_source_cache = {}
+        metadata.page_id_lookup = {}
+        snapshot_meta = {
+            "notion_version": getattr(metadata, "notion_version", None),
+            "created_at": datetime.now().isoformat(),
+            "class": "Metadata",
+            "trimmed_for_deployments": deployment_ids,
+        }
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "wb") as f:
         pickle.dump({"snapshot_meta": snapshot_meta, "metadata_obj": metadata}, f, protocol=pickle.HIGHEST_PROTOCOL)
 
     print(f"\nWrote trimmed snapshot to {out_path}")
+    if args.readable_json:
+        json_path = Path(args.readable_json)
+        json_path.write_text(json.dumps(readable(snapshot_meta, metadata.metadata), indent=2, ensure_ascii=False, default=str) + "\n")
+        print(f"Wrote readable JSON to {json_path}")
     print("Review its contents before publishing or handing it off — especially any table with more rows than expected.")
 
 

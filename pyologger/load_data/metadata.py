@@ -53,6 +53,26 @@ def _db_env(name: str):
     )
 
 
+# The tables and columns the processing pipeline reads from a metadata snapshot:
+# Metadata.extract_essential_metadata (step 00) and workflows/07_dead_reckoning.py (location_DB).
+# Keep in step with those readers. Every other table and column (notes, photos, icons, URLs,
+# collaborators, Notion page IDs, ...) is unused by the pipeline.
+PIPELINE_FIELDS: dict[str, tuple[str, ...]] = {
+    "deployment_DB": ("Deployment ID", "Recordings", "Procedures", "Time Zone"),
+    "recording_DB": ("Recording ID", "Logger ID", "Montage ID", "Time Zone"),
+    "logger_DB": ("Logger ID", "Manufacturer"),
+    "procedure_DB": ("Procedure ID", "Deployment ID", "Location ID", "Start Datetime", "End Datetime",
+                     "mass_kg", "Mass_Estimated_kg"),
+    "location_DB": ("Location ID", "Latitude", "Longitude", "Time Zone"),
+}
+
+
+def keep_pipeline_fields(tables: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
+    """Only the PIPELINE_FIELDS tables and columns of a snapshot's tables (columns a table lacks are skipped)."""
+    return {name: tables[name][[c for c in cols if c in tables[name].columns]].copy()
+            for name, cols in PIPELINE_FIELDS.items()}
+
+
 class Metadata:
     def __init__(self):
         load_dotenv()

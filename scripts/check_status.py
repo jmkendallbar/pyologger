@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 import os
 
-data_root = '/Volumes/WORK-SSD/Datasets/Unpublished/mile-adult-sese_vdr_argentina_RD-KM'
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))  # repo-local pyologger
+from pyologger.utils.folder_manager import config_path_setting
+
+data_root = os.path.join(config_path_setting('local_private_data'), 'mile-adult-sese_vdr_argentina_RD-KM')
 deployments = [
     ('2012-11-02_mile-001', '001'), ('2012-11-02_mile-002', '002'),
     ('2012-11-01_mile-003', '003'), ('2013-11-10_mile-006', '006'),

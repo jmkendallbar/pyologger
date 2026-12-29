@@ -22,7 +22,12 @@ from pathlib import Path
 
 # Configuration
 DATASET_ID = "mile-adult-sese_vdr_argentina_RD-KM"
-DATA_ROOT = "/Volumes/WORK-SSD/Datasets/Unpublished"
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))  # repo-local pyologger
+from pyologger.utils.folder_manager import config_path_setting
+
+DATA_ROOT = config_path_setting("local_private_data")
 DATASET_PATH = os.path.join(DATA_ROOT, DATASET_ID)
 PARAM_LOG_PATH = os.path.join(DATASET_PATH, "parameter_log.json")
 
@@ -221,7 +226,7 @@ def main():
     print("NEXT STEPS")
     print("="*80)
     print("\n1. Reprocess all mile deployments to apply the fix:")
-    print("   cd /Users/jessiekb/Documents/GitHub/EcoViz_DiveDB/pyologger")
+    print("   cd pyologger   # from the EcoViz_DiveDB checkout")
     print("   source ../venv/bin/activate")
     print("")
     for deployment_id in MILE_DEPLOYMENTS:

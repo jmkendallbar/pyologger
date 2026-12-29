@@ -27,12 +27,19 @@ try:
 except ImportError:
     HAS_XR = False
 
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))  # repo-local pyologger
+from pyologger.utils.folder_manager import config_path_setting
+
+DATA_ROOT = Path(config_path_setting("local_private_data"))
+
 # ─── DATASET REGISTRY ─────────────────────────────────────────────────────────
 
 DATASETS = {
     "KW": {
         "label":    "KW — Killer Whales (oror)",
-        "dir":      Path("/Volumes/WORK-SSD/Datasets/Unpublished/oror-adult-orca_hr-sr-vid_sw_JKB-PP"),
+        "dir":      DATA_ROOT / "oror-adult-orca_hr-sr-vid_sw_JKB-PP",
         "species":  "oror",
         "type":     "captive, short deployments",
         # Folders matching this regex are real deployments (skip TEST/hosa/etc.)
@@ -49,7 +56,7 @@ DATASETS = {
     },
     "NES": {
         "label":    "NES — N. Elephant Seals (mian)",
-        "dir":      Path("/Volumes/WORK-SSD/Datasets/Unpublished/mian-juv-nese_sleep_lml-ano_JKB"),
+        "dir":      DATA_ROOT / "mian-juv-nese_sleep_lml-ano_JKB",
         "species":  "mian",
         "type":     "captive + wild, multi-day deployments",
         "dep_re":   re.compile(r"^(\d{4}-\d{2}-\d{2})_(mian-\d{3})$"),
@@ -72,7 +79,7 @@ DATASETS = {
     },
     "BW": {
         "label":    "BW — Blue Whales (bamu)",
-        "dir":      Path("/Volumes/WORK-SSD/Datasets/Unpublished/wild-whale-adult_hr-sr_JG-PP"),
+        "dir":      DATA_ROOT / "wild-whale-adult_hr-sr_JG-PP",
         "species":  "bamu",
         "type":     "wild, short deployments",
         "dep_re":   re.compile(r"^(\d{4}-\d{2}-\d{2})_(bamu-\d{3})$"),

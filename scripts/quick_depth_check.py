@@ -2,7 +2,12 @@
 import pickle
 import sys
 
-deployment_path = sys.argv[1] if len(sys.argv) > 1 else "/Volumes/WORK-SSD/Datasets/Unpublished/mile-adult-sese_vdr_argentina_RD-KM/2013-11-10_mile-006"
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))  # repo-local pyologger
+from pyologger.utils.folder_manager import config_path_setting
+
+deployment_path = sys.argv[1] if len(sys.argv) > 1 else str(_Path(config_path_setting("local_private_data")) / "mile-adult-sese_vdr_argentina_RD-KM/2013-11-10_mile-006")
 pkl_path = f"{deployment_path}/outputs/data.pkl"
 
 print(f"\nChecking: {deployment_path.split('/')[-1]}")

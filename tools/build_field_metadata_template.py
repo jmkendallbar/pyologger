@@ -557,7 +557,7 @@ def build_codes_sheet(wb):
 
 
 # Test data for "apfo-test1" -- the 2026-11-14 simulated deployment at
-# /Volumes/WORK-SSD/Datasets/Unpublished/simulation_JKB/2026-10-09_apfo-test/
+# <local_private_data>/simulation_JKB/2026-10-09_apfo-test/
 # 2026-11-14_apfo-001_SIM. Real timestamps pulled from that deployment's own
 # raw files (Notes.xlsx, MN-05 EDF header, LL-04/05 TXT headers, iSTAT CSV),
 # not invented, so a pyologger run against this test row exercises genuine

@@ -20,7 +20,12 @@ from collections import defaultdict
 
 # ─── CONFIGURATION ────────────────────────────────────────────────────────────
 
-NES_DIR = Path("/Volumes/WORK-SSD/Datasets/Unpublished/mian-juv-nese_sleep_lml-ano_JKB")
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))  # repo-local pyologger
+from pyologger.utils.folder_manager import config_path_setting
+
+NES_DIR = Path(config_path_setting("local_private_data")) / "mian-juv-nese_sleep_lml-ano_JKB"
 METADATA_CSV = NES_DIR / "00_Metadata" / "00_Sleep_Study_Metadata.csv"
 
 # Pipeline stages to check (folder name → short label)
@@ -207,7 +212,7 @@ def print_report(deps):
     print("█"*72)
 
     if not NES_DIR.exists():
-        print("\n  ❌  SSD not mounted — check /Volumes/WORK-SSD/")
+        print(f"\n  ❌  {NES_DIR} not found — is the data drive in config.yaml paths.local_private_data mounted?")
         return
 
     # ── Full table ────────────────────────────────────────────────────────────

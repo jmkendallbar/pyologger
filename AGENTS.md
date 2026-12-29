@@ -87,7 +87,7 @@ Separate Snakemake DAG driven by `segmentation_runs.yaml`. Marker files live out
 ```bash
 # Run a single step for one deployment
 snakemake -s Snakefile \
-  /Volumes/WORK-SSD/Datasets/Unpublished/<dataset>/<deployment>/outputs/<deployment>_step01.nc \
+  <local_private_data>/<dataset>/<deployment>/outputs/<deployment>_step01.nc \
   --cores 1
 ```
 
@@ -115,12 +115,12 @@ snakemake -s Snakefile --configfile config.yaml --cores 4 \
 
 | Key | Default value |
 |-----|--------------|
-| `local_private_data` | `/Volumes/WORK-SSD/Datasets/Unpublished` |
-| `local_private_meta_analysis_data` | `/Volumes/WORK-SSD/Datasets/Unpublished/00_Meta-Analysis` |
-| `local_private_media` | `/Volumes/WORK-SSD/Media-Datasets/Unpublished` |
-| `local_public_data` | `/Volumes/WORK-SSD/Datasets/Published` |
+| `local_private_data` | `/path/to/Datasets/Unpublished` |
+| `local_private_meta_analysis_data` | `/path/to/Datasets/Unpublished/00_Meta-Analysis` |
+| `local_private_media` | `/path/to/Media-Datasets/Unpublished` |
+| `local_public_data` | `/path/to/Datasets/Published` |
 | `local_repo_path` | `/Users/<user>/…/EcoViz_DiveDB/pyologger` |
-| `delta_lake.local` | `/Volumes/WORK-SSD/DeltaLake` |
+| `delta_lake.local` | `/path/to/DeltaLake` |
 
 Segmentation stage markers go under:
 `<local_private_meta_analysis_data>/segmentation/<run_name>/`

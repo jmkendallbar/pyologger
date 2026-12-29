@@ -12,7 +12,7 @@ from datareader import DataReader
 from itertools import groupby
 
 # Change the current working directory to the root directory
-os.chdir("/Users/jessiekb/Documents/GitHub/pyologger")
+os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # repo root
 root_dir = os.getcwd()
 data_dir = os.path.join(root_dir, "data")
 deployment_folder = os.path.join(data_dir, "2024-01-16_oror-002a_Shuka-HR")

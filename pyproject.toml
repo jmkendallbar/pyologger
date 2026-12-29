@@ -1,15 +1,26 @@
 [build-system]
-requires = [
-  "setuptools>=62.1",
-  "setuptools_scm[toml]>=8.0",
-  "wheel",]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyologger"
-description = "Tools for analyzing biologging data in Python."
-requires-python = ">=3.8" # specifying minimum and maximum python versions
+description = "Python package for loading, aligning, and processing multi-logger biologging data."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
 version = "0.1.0"
+keywords = ["biologging", "bio-logging", "animal-borne sensors", "accelerometer", "ECG", "physiology", "marine mammals"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+]
 authors = [
   { name = "Jessica Kendall-Bar", email = "jkendallbar@ucsd.edu" },
 ]
@@ -39,14 +50,6 @@ dependencies = [
   "magnetic_field_calculator",
   "pelicanfs",
   "s3fs",
-  # Pinned to an exact commit on the jkb-lab fork: the tip of organism-rename
-  # (PR #53) plus a one-line fix loosening importlib-metadata, which upstream
-  # pinned to ==4.8.3 and made uninstallable alongside dask 2025.7.0 on Python
-  # < 3.12. Upstream main still has the pre-rename data_uploader requiring
-  # metadata["animal"], which fails organism-keyed uploads with KeyError:
-  # 'animal'. Re-point to ecophysviz-lab and re-pin to a tag once both the
-  # rename and the importlib fix land upstream.
-  "DiveDB @ git+https://github.com/jkb-lab/DiveDB.git@1e90fc3afaa5f59fc0219ceccbbcc4737bee3806",
   "EDFlib-Python",
   "openpyxl",
   "notebook",
@@ -58,15 +61,38 @@ dependencies = [
   "erddapy",
   "rioxarray",
   "rasterio",
+  # imported at module level by the package (previously only arrived via other packages, or not at all)
+  "scipy",
+  "xarray",
+  "netCDF4",
+  "matplotlib",
+  "pyyaml",
+  "requests",
+  "joblib",
+  "edfio",
+  "antropy",
+  "yasa",
 ]
 
+[project.urls]
+Homepage = "https://github.com/jmkendallbar/pyologger"
+Documentation = "https://jmkendallbar.github.io/pyologger/"
+Source = "https://github.com/jmkendallbar/pyologger"
+Issues = "https://github.com/jmkendallbar/pyologger/issues"
+
 [project.optional-dependencies]
+# Loaded only by the features that need them (imported inside functions).
+segmentation = ["umap-learn", "PyWavelets", "astral", "psutil"]
+geo = ["stackstac", "plotnine"]
+video = ["opencv-python", "mediapipe", "torch", "torchvision", "transformers", "pillow"]  # DeepLabCut: install separately
+# heartpy 1.2.7 (latest) imports pkg_resources, which setuptools >= 81 no longer ships.
+heartpy = ["heartpy", "setuptools<81"]
+all = ["pyologger[segmentation,geo,video,heartpy]"]
 docs = [
   "sphinx>=8.0",
   "sphinx-rtd-theme>=2.0",
-  "antropy",
 ]
 
 [tool.setuptools.packages.find] # finds submodules
-where = [""]
+where = ["."]
 include = ["pyologger*"]

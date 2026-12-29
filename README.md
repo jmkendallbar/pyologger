@@ -26,7 +26,7 @@ snakemake -s Snakefile --configfile config.yaml --cores 4 \
 
 ## Segmentation Workflow
 
-See [Segmentation_Workflow.md](Segmentation_Workflow.md) for the current segmentation pipeline: run commands, marker path configuration, reset instructions, output structure, QA checklist, and cross-dataset QC. Use [notebooks/SEGMENTATION_REVIEW.ipynb](notebooks/SEGMENTATION_REVIEW.ipynb) for artifact inspection.
+See [Segmentation_Workflow.md](https://github.com/jmkendallbar/pyologger/blob/main/Segmentation_Workflow.md) for the current segmentation pipeline: run commands, marker path configuration, reset instructions, output structure, QA checklist, and cross-dataset QC. Use [notebooks/SEGMENTATION_REVIEW.ipynb](notebooks/SEGMENTATION_REVIEW.ipynb) for artifact inspection.
 
 ## Features
 
@@ -123,12 +123,12 @@ duration:   5400   # 1.5 hours
 
 ## Installation
 
-Eventually:
+To use the library:
 ```bash
 pip install pyologger
 ```
 
-Currently:
+The Snakemake pipeline, workflow scripts, Dash apps and notebooks live in the repository, not the package. To run them, or to develop pyologger, work from a clone:
 
 1. Create virtual environment from which to run your code:
 
@@ -155,9 +155,15 @@ source venv/bin/activate
 pip install -e .
 ``` 
 
+The Dash apps in `dash/` also use [DiveDB](https://github.com/ecophysviz-lab/DiveDB), which is not a pyologger dependency. Install it into the same environment (this commit carries the organism_id rename):
+
+```bash
+pip install "DiveDB @ git+https://github.com/jkb-lab/DiveDB.git@1e90fc3afaa5f59fc0219ceccbbcc4737bee3806"
+```
+
 Use the `pyologger/` repo directory as your working directory for Snakemake and direct workflow runs. The workflow scripts are written to resolve the local repo copy of `pyologger`, so they should be run from this checkout rather than relying on a separately installed package.
 
-4. As you develop, please remember to add any new packages used into the `pyproject.toml` file and add documentation; see [Instructions for Contributing](CONTRIBUTING.md).
+4. As you develop, please remember to add any new packages used into the `pyproject.toml` file and add documentation; see [Instructions for Contributing](https://github.com/jmkendallbar/pyologger/blob/main/CONTRIBUTING.md).
 ---
 
 ## Snakemake Usage
@@ -317,13 +323,13 @@ Example biologging data files in NetCDF format. Use these for testing and explor
 
 ## Documentation
 
-Comprehensive documentation is available at [pyologger.readthedocs.io](https://pyologger.readthedocs.io/en/latest/).
+Documentation is available at [jmkendallbar.github.io/pyologger](https://jmkendallbar.github.io/pyologger/).
 
 ---
 
 ## Contributing
 
-Contributions are welcome! Please check the [CONTRIBUTING.md](CONTRIBUTING.md) file for guidelines on submitting issues and pull requests.
+Contributions are welcome! Please check the [CONTRIBUTING.md](https://github.com/jmkendallbar/pyologger/blob/main/CONTRIBUTING.md) file for guidelines on submitting issues and pull requests.
 
 ---
 

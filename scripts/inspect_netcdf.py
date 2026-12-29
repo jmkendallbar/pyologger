@@ -6,7 +6,12 @@ Inspect the NetCDF file to see what signals and channels are available.
 import xarray as xr
 import sys
 
-nc_path = "/Volumes/WORK-SSD/Datasets/Unpublished/mile-adult-sese_vdr_argentina_RD-KM/2013-11-09_mile-008/outputs/2013-11-09_mile-008_step00.nc"
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))  # repo-local pyologger
+from pyologger.utils.folder_manager import config_path_setting
+
+nc_path = str(_Path(config_path_setting("local_private_data")) / "mile-adult-sese_vdr_argentina_RD-KM/2013-11-09_mile-008/outputs/2013-11-09_mile-008_step00.nc")
 
 print("="*80)
 print("INSPECTING NETCDF FILE")

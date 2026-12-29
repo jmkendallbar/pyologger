@@ -4,7 +4,7 @@ set -euo pipefail
 # Bootstrap .snakemake_markers for deployments that already have *_output.nc
 # and clear stale Snakemake provenance metadata after DAG input changes.
 
-ROOT="${1:-/Volumes/WORK-SSD/Datasets/Unpublished}"
+ROOT="${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && python3 -c 'from pyologger.utils.folder_manager import config_path_setting; print(config_path_setting("local_private_data"))')}"
 SNAKEFILE="${2:-Snakefile}"
 
 echo "Using data root: ${ROOT}"

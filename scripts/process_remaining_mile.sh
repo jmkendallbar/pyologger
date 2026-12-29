@@ -1,7 +1,7 @@
 #!/bin/bash
 # Process remaining mile deployments
 
-cd /Users/jessiekb/Documents/GitHub/EcoViz_DiveDB/pyologger
+cd "$(dirname "${BASH_SOURCE[0]}")/.."  # pyologger/
 source ../venv/bin/activate
 
 DATASET="mile-adult-sese_vdr_argentina_RD-KM"

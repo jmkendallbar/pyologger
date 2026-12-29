@@ -29,7 +29,7 @@ Plotting Interactive Sensor Data
     import json
 
     # Set the root directory and paths
-    os.chdir("/Users/jessiekb/Documents/GitHub/pyologger")
+    os.chdir("path/to/pyologger")
     root_dir = os.getcwd()
     data_dir = os.path.join(root_dir, "data")
     deployment_folder = os.path.join(data_dir, "2024-01-16_oror-002a_Shuka-HR")

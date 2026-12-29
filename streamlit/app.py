@@ -16,7 +16,7 @@ from pyologger.utils.folder_manager import load_configuration
 
 st.set_page_config(page_title="Pyologger", layout="wide")
 
-logo_path = "/Users/jessiekb/Documents/GitHub/EcoViz_DiveDB/pyologger/assets/pyologger_logo.png"
+logo_path = _os.path.join(_PROJECT_ROOT, "assets", "pyologger_logo.png")
 if os.path.exists(logo_path):
     st.image(logo_path, width=220)
 

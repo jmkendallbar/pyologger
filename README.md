@@ -173,7 +173,7 @@ Use the `pyologger/` repo directory as your working directory for Snakemake and 
 From the `pyologger/` directory:
 
 ```bash
-snakemake -s Snakefile /Volumes/WORK-SSD/Datasets/Unpublished/mian-juv-nese_sleep_lml-ano_JKB/2019-10-25_mian-001/outputs/2019-10-25_mian-001_step01.nc --cores 1
+snakemake -s Snakefile <local_private_data>/mian-juv-nese_sleep_lml-ano_JKB/2019-10-25_mian-001/outputs/2019-10-25_mian-001_step01.nc --cores 1
 ```
 
 This runs only the rule that builds `{deployment}_step01.nc` for that deployment.
@@ -264,7 +264,7 @@ Use `notebooks/SEGMENTATION_REVIEW.ipynb` as the canonical artifact-review noteb
 
 For multi-dataset runs, the output root is:
 
-`/Volumes/WORK-SSD/Datasets/Unpublished/00_Meta-Analysis/segmentation/<analysis_id>/`
+`<local_private_meta_analysis_data>/segmentation/<analysis_id>/`
 
 ## Folder Structure
 

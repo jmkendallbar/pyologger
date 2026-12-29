@@ -20,9 +20,10 @@ import numpy as np
 from collections import defaultdict
 
 # ── CONFIG ────────────────────────────────────────────────────────────────────
-DEM_PATH   = "/Users/jessiekb/Downloads/monterey_bay_DEM_V2.tiff"
-OUTPUT_DIR = "/Users/jessiekb/Downloads/sentinel2_monterey"
-OUTPUT_TEX = "/Users/jessiekb/Downloads/sentinel2_monterey/monterey_rgb_utm.tif"
+DOWNLOADS  = os.path.expanduser("~/Downloads")
+DEM_PATH   = os.path.join(DOWNLOADS, "monterey_bay_DEM_V2.tiff")
+OUTPUT_DIR = os.path.join(DOWNLOADS, "sentinel2_monterey")
+OUTPUT_TEX = os.path.join(OUTPUT_DIR, "monterey_rgb_utm.tif")
 TARGET_CRS = "EPSG:32610"
 MAX_CLOUD  = 20           # max per-tile cloud %
 DATE_RANGE = "2022-05-01/2023-09-30"

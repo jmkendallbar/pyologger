@@ -54,6 +54,12 @@ def _progress_log(operation_name: str, interval_s: float = 60.0):
         print(f"[timing] {operation_name} completed in {elapsed:.1f}s")
 
 
+def _gebco_path(*parts: str) -> str:
+    """Default GEBCO file under config.yaml paths.local_public_data/GEBCO/."""
+    from pyologger.utils.folder_manager import config_path_setting
+    return os.path.join(config_path_setting("local_public_data"), "GEBCO", *parts)
+
+
 def _open_bathy_dataset_cached(gebco_nc_path):
     import xarray as xr
 
@@ -4853,7 +4859,7 @@ def get_bathy(
 
     # Default to GEBCO 2025 with ice elevation
     if gebco_nc_path is None:
-        gebco_nc_path = "/Volumes/WORK-SSD/Datasets/Published/GEBCO/gebco_2025/GEBCO_2025.nc"
+        gebco_nc_path = _gebco_path("gebco_2025", "GEBCO_2025.nc")
 
     print(f"Loading bathymetry from: {gebco_nc_path}")
     ds_meta = _open_bathy_dataset_cached(gebco_nc_path)
@@ -4952,10 +4958,10 @@ def get_ice_elevation(
 
     # Load both datasets using get_bathy
     if ice_elevation_path is None:
-        ice_elevation_path = "/Volumes/WORK-SSD/Datasets/Published/GEBCO/gebco_2025/GEBCO_2025.nc"
+        ice_elevation_path = _gebco_path("gebco_2025", "GEBCO_2025.nc")
     
     if sub_ice_path is None:
-        sub_ice_path = "/Volumes/WORK-SSD/Datasets/Published/GEBCO/gebco_2025_sub_ice_topo/GEBCO_2025_sub_ice.nc"
+        sub_ice_path = _gebco_path("gebco_2025_sub_ice_topo", "GEBCO_2025_sub_ice.nc")
 
     print("Loading ice elevation data...")
     ice_elev_df = get_bathy(lat_min, lat_max, lon0_180, lon1_180, 

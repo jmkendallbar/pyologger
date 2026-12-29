@@ -5,7 +5,7 @@
 set -e
 
 DATASET="mile-adult-sese_vdr_argentina_RD-KM"
-REPO_ROOT="/Users/jessiekb/Documents/GitHub/EcoViz_DiveDB"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"  # EcoViz_DiveDB checkout
 WORKFLOW_SCRIPT="${REPO_ROOT}/pyologger/workflows/01_calibrate_pressure.py"
 
 # Deployments to process (mile-008 already completed)

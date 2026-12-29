@@ -17,7 +17,7 @@ from pyologger.utils.folder_manager import load_configuration
 # Configuration
 DATASET_ID = "mile-adult-sese_vdr_argentina_RD-KM"
 DEPLOYMENT_ID = "2013-11-09_mile-008"
-DATA_ROOT = "/Volumes/WORK-SSD/Datasets/Unpublished"
+DATA_ROOT = load_configuration()[1]  # config.yaml paths.local_private_data
 DEPLOYMENT_PATH = os.path.join(DATA_ROOT, DATASET_ID, DEPLOYMENT_ID)
 PKL_PATH = os.path.join(DEPLOYMENT_PATH, "outputs", "data.pkl")
 

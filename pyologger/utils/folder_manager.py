@@ -61,6 +61,13 @@ def load_combined_config(
     return config, main_config_path, runs_path
 
 
+def config_path_setting(key: str) -> str:
+    """A machine-specific path from config.yaml's ``paths`` block (e.g. ``local_private_data``,
+    ``local_private_media``, ``local_public_data``), so code never hard-codes a local drive."""
+    config, _, _ = load_combined_config()
+    return config["paths"][key]
+
+
 def load_configuration():
     from dotenv import load_dotenv
     load_dotenv()

@@ -9,7 +9,12 @@ deploys = [
     ("2015-11-05_mile-013", "013"), ("2015-11-06_mile-014", "014")
 ]
 
-base_path = "/Volumes/WORK-SSD/Datasets/Unpublished/mile-adult-sese_vdr_argentina_RD-KM"
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))  # repo-local pyologger
+from pyologger.utils.folder_manager import config_path_setting
+
+base_path = str(_Path(config_path_setting("local_private_data")) / "mile-adult-sese_vdr_argentina_RD-KM")
 
 print("\n" + "="*80)
 print("MILE DEPLOYMENT DEPTH VERIFICATION")

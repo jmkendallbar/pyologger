@@ -4,7 +4,7 @@
 set -e
 
 DATASET="mile-adult-sese_vdr_argentina_RD-KM"
-REPO_ROOT="/Users/jessiekb/Documents/GitHub/EcoViz_DiveDB"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"  # EcoViz_DiveDB checkout
 
 # Remaining deployments
 DEPLOYMENTS=(

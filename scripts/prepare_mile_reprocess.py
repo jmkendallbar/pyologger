@@ -11,7 +11,12 @@ from pathlib import Path
 # Configuration
 DATASET_ID = "mile-adult-sese_vdr_argentina_RD-KM"
 DEPLOYMENT_ID = "2013-11-09_mile-008"
-DATA_ROOT = "/Volumes/WORK-SSD/Datasets/Unpublished"
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))  # repo-local pyologger
+from pyologger.utils.folder_manager import config_path_setting
+
+DATA_ROOT = config_path_setting("local_private_data")
 DEPLOYMENT_PATH = os.path.join(DATA_ROOT, DATASET_ID, DEPLOYMENT_ID)
 OUTPUTS_PATH = os.path.join(DEPLOYMENT_PATH, "outputs")
 

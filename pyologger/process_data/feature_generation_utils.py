@@ -1,6 +1,5 @@
 import antropy as ant
 import datetime
-import heartpy as hp
 from matplotlib import mlab as mlab
 import matplotlib.pyplot as plt
 import mne
@@ -170,6 +169,8 @@ def get_heart_rate(ecg_data, fs=500, search_radius=200, filter_threshold=200, al
     
     # heartpy implementation
     elif algo == 'heartpy':
+        import heartpy as hp  # optional: pip install "pyologger[heartpy]"
+
         # Filter and remove spikes
         cleaned_ecg = remove_spikes(bandpass_filter(ecg_data, lowcut=0.5, highcut=45, fs=fs), threshold=15)
         working_data, measures = hp.process(cleaned_ecg, fs)

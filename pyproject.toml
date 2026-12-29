@@ -61,6 +61,17 @@ dependencies = [
   "erddapy",
   "rioxarray",
   "rasterio",
+  # imported at module level by the package (previously only arrived via other packages, or not at all)
+  "scipy",
+  "xarray",
+  "netCDF4",
+  "matplotlib",
+  "pyyaml",
+  "requests",
+  "joblib",
+  "edfio",
+  "antropy",
+  "yasa",
 ]
 
 [project.urls]
@@ -70,10 +81,16 @@ Source = "https://github.com/jmkendallbar/pyologger"
 Issues = "https://github.com/jmkendallbar/pyologger/issues"
 
 [project.optional-dependencies]
+# Loaded only by the features that need them (imported inside functions).
+segmentation = ["umap-learn", "PyWavelets", "astral", "psutil"]
+geo = ["stackstac", "plotnine"]
+video = ["opencv-python", "mediapipe", "torch", "torchvision", "transformers", "pillow"]  # DeepLabCut: install separately
+# heartpy 1.2.7 (latest) imports pkg_resources, which setuptools >= 81 no longer ships.
+heartpy = ["heartpy", "setuptools<81"]
+all = ["pyologger[segmentation,geo,video,heartpy]"]
 docs = [
   "sphinx>=8.0",
   "sphinx-rtd-theme>=2.0",
-  "antropy",
 ]
 
 [tool.setuptools.packages.find] # finds submodules

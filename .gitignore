@@ -60,6 +60,7 @@ pyologger.egg-info/*
 .snakemake_video
 .snakemake_dead_reckoning
 .snakemake_segmentation
+.snakemake_phylogenies
 
 # Installer logs
 pip-log.txt
